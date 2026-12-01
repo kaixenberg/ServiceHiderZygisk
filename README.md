@@ -1,5 +1,9 @@
 # ServiceHiderZygisk
 
+> Fork of [kukIux/ServiceHiderZygisk](https://github.com/kukIux/ServiceHiderZygisk) with a
+> detector-safe module description, an explicit target list and tagged releases.
+> See [CHANGELOG.md](CHANGELOG.md).
+
 A standalone **Zygisk module** built with [ZygoteLoader](https://github.com/aerath-stuff/ZygoteLoader) that hides LineageOS framework system services (such as `profile`, `lineagehardware`, `lineagetrust`, etc.) from detection tools like DuckDetector without requiring ART method hooks or LSPosed.
 
 ## Features
@@ -28,7 +32,7 @@ JAVA_HOME=/usr/lib/jvm/java-17-openjdk ./gradlew assembleRelease
 ```
 
 The output zip module will be generated at:
-`app/build/outputs/magisk/release/servicehider-zygisk.zip`
+`app/build/outputs/magisk/release/ServiceHiderZygisk.zip`
 
 ## License
 

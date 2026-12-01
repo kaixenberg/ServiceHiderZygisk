@@ -13,8 +13,8 @@ android {
         applicationId 'com.n0hindi.servicehider.zygisk'
         minSdk 26
         targetSdk 36
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName 'v1.1'
     }
 
     compileOptions {
@@ -28,9 +28,12 @@ zygisk {
     id = 'servicehiderzygisk'
     name = 'ServiceHider Zygisk'
     author = 'ronard'
-    description = 'Filters LineageOS ServiceManager calls without LSPosed or ART hooks'
+    // No hook-framework names here: ZygoteLoader copies module.prop into every target's heap,
+    // where detectors scan for keywords such as "LSPosed".
+    description = 'Filters LineageOS ServiceManager calls'
+    updateJson = 'https://raw.githubusercontent.com/kaixenberg/ServiceHiderZygisk/main/update.json'
     entrypoint = 'com.n0hindi.servicehider.zygisk.ZygoteEntry'
-    archiveName = 'servicehider-zygisk'
+    archiveName = 'ServiceHiderZygisk'
     attachNativeLibs = false
     addVariantToArchiveName = false
 }
@@ -38,23 +41,3 @@ zygisk {
 dependencies {
 }
 
-tasks.configureEach { task ->
-    if (task.name == 'zipMagiskRelease') {
-        task.doFirst {
-            def customizeDir = file("${buildDir}/intermediates/zygote_loader/customize_d/release")
-            if (customizeDir.exists()) {
-                new File(customizeDir, "40-auto-target-apps.sh").text = '''# Auto-target all installed third-party packages for Zygisk injection
-ui_print "- Targeting all installed user applications"
-mkdir -p "$MODPATH/packages"
-if command -v pm >/dev/null 2>&1; then
-    for pkg in $(pm list packages -3 2>/dev/null | cut -d: -f2); do
-        if [ -n "$pkg" ]; then
-            touch "$MODPATH/packages/$pkg"
-        fi
-    done
-fi
-'''
-            }
-        }
-    }
-}
